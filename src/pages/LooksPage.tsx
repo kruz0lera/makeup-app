@@ -21,7 +21,22 @@ const toggleIn = (arr: string[], v: string) => (arr.includes(v) ? arr.filter((x)
 
 export default function LooksPage() {
   const [stored, setF] = useStored<Filters>('filters', EMPTY);
-  const f = { ...EMPTY, ...stored }; // старі збережені фільтри могли не мати нових полів
+  // Старі збережені фільтри могли не мати нових полів або містити значення, яких уже немає в даних —
+  // такі «невидимі» фільтри ховали б усі образи, тому відкидаємо їх.
+  const known = {
+    vibes: new Set(data.meta.vibes),
+    intensity: new Set(data.meta.intensity),
+    palettes: new Set(data.palettes.map((p) => p.id)),
+    mascara: new Set(data.meta.mascaras.map((m) => m.id)),
+  };
+  const raw = { ...EMPTY, ...stored };
+  const f: Filters = {
+    ...raw,
+    vibes: raw.vibes.filter((v) => known.vibes.has(v)),
+    intensity: raw.intensity.filter((v) => known.intensity.has(v)),
+    palettes: raw.palettes.filter((v) => known.palettes.has(v)),
+    mascara: raw.mascara.filter((v) => known.mascara.has(v)),
+  };
   const { isFav, toggle } = useFavorites();
   const { isOwned } = useOwned();
   const upd = (patch: Partial<Filters>) => setF({ ...f, ...patch });
@@ -120,6 +135,31 @@ export default function LooksPage() {
         </div>
       </section>
 
+      {(() => {
+        // Інші ввімкнені фільтри одним рядком — щоб не губилися в рядах, що гортаються.
+        const other: { label: string; clear: () => void }[] = [
+          ...f.vibes.map((v) => ({ label: v, clear: () => upd({ vibes: f.vibes.filter((x) => x !== v) }) })),
+          ...f.intensity.map((v) => ({ label: v, clear: () => upd({ intensity: f.intensity.filter((x) => x !== v) }) })),
+          ...f.mascara.map((v) => ({
+            label: mascaraLabel(data.meta.mascaras.find((m) => m.id === v)?.name ?? v),
+            clear: () => upd({ mascara: f.mascara.filter((x) => x !== v) }),
+          })),
+          ...(f.pencilOnly ? [{ label: '✎ з олівцем', clear: () => upd({ pencilOnly: false }) }] : []),
+          ...(f.ownedOnly ? [{ label: 'тільки те, що є', clear: () => upd({ ownedOnly: false }) }] : []),
+          ...(f.favOnly ? [{ label: '★ обране', clear: () => upd({ favOnly: false }) }] : []),
+        ];
+        if (!other.length) return null;
+        return (
+          <div className="active-filters">
+            <span className="muted small">Також увімкнено:</span>
+            {other.map((o) => (
+              <button key={o.label} type="button" className="chip on small" onClick={o.clear} aria-label={`Прибрати фільтр ${o.label}`}>
+                {o.label} ✕
+              </button>
+            ))}
+          </div>
+        );
+      })()}
       {f.palettes.length > 0 && (
         <p className="muted small hint">
           <b>{f.palettes.map((id) => getPalette(id)?.name ?? id).join(' + ')}</b> — показую образи, для яких цього вистачає.

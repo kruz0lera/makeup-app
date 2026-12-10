@@ -247,3 +247,7 @@ h3 { font-size: 1rem; }
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .variant.on .variant-name { color: var(--text); font-weight: 600; }
+
+/* рядок «Також увімкнено» — видно всі активні фільтри, кожен можна прибрати */
+.active-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -6px 0 12px; }
+.chip.small { min-height: 30px; padding: 4px 10px; font-size: 0.8rem; }
