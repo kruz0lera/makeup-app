@@ -62,3 +62,15 @@ export const isShiny = (finish: string) => SHINY.test(finish);
 
 /** Посилання "paletteId:index" у вільному тексті (alt). */
 export const REF_RE = /([a-z][a-z0-9_-]*:\d+)/gi;
+
+/** Градієнт з кольорів палетки — від світлого до темного (для компактних чипів фільтра). */
+export function paletteGradient(id: string): string {
+  const p = getPalette(id);
+  if (!p) return '#ddd';
+  const lum = (h: string) => {
+    const n = parseInt(h.slice(1, 7), 16);
+    return 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255);
+  };
+  const hexes = [...new Set(p.cells.map((c) => c.hex))].sort((a, b) => lum(b) - lum(a));
+  return `linear-gradient(90deg, ${hexes.join(', ')})`;
+}

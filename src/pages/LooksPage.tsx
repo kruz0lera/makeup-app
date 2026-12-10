@@ -1,6 +1,6 @@
 import Chip from '../components/Chip';
 import EyeDiagram from '../components/EyeDiagram';
-import { data, getPalette, lookColors, lookPaletteIds } from '../lib/data';
+import { data, getPalette, lookColors, lookPaletteIds, paletteGradient } from '../lib/data';
 import { useFavorites, useOwned, useStored } from '../lib/storage';
 
 interface Filters {
@@ -100,16 +100,31 @@ export default function LooksPage() {
         <div className="chip-row">
           {data.palettes
             .filter((p) => usedPalettes.has(p.id))
-            .map((p) => (
-              <Chip key={p.id} on={f.palettes.includes(p.id)} onClick={() => upd({ palettes: toggleIn(f.palettes, p.id) })}>
-                {p.name}
-                {!isOwned(p.id) && <span className="muted"> · нема</span>}
-              </Chip>
-            ))}
+            .map((p) => {
+              const on = f.palettes.includes(p.id);
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  className={`pchip${on ? ' on' : ''}${isOwned(p.id) ? '' : ' none'}`}
+                  style={{ background: paletteGradient(p.id) }}
+                  aria-pressed={on}
+                  aria-label={p.name + (isOwned(p.id) ? '' : ' (немає)')}
+                  title={p.name}
+                  onClick={() => upd({ palettes: toggleIn(f.palettes, p.id) })}
+                >
+                  {on && <span className="pchip-check">✓</span>}
+                </button>
+              );
+            })}
         </div>
       </section>
 
-      {f.palettes.length > 0 && <p className="muted small hint">Показую образи, для яких вистачає вибраних палеток.</p>}
+      {f.palettes.length > 0 && (
+        <p className="muted small hint">
+          <b>{f.palettes.map((id) => getPalette(id)?.name ?? id).join(' + ')}</b> — показую образи, для яких цього вистачає.
+        </p>
+      )}
       {looks.length === 0 && (
         <p className="empty">
           {f.palettes.length ? 'Лише з цими палетками образів поки немає.' : 'Нічого не знайдено — спробуйте прибрати якийсь фільтр.'}
