@@ -5,6 +5,17 @@ import PaletteGrid from '../components/PaletteGrid';
 import { REF_RE, getLook, getMascara, getPencil, getPalette, lookPaletteIds, resolveRef, tpl } from '../lib/data';
 import { useFavorites, useOwned } from '../lib/storage';
 
+/** Текст із посиланнями "paletteId:index" → кружечок кольору з позицією. */
+function RichText({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(REF_RE).map((part, i) =>
+        i % 2 === 1 ? <CellRef key={i} refStr={part} short /> : <Fragment key={i}>{part}</Fragment>
+      )}
+    </>
+  );
+}
+
 export default function LookPage({ id }: { id: string }) {
   const look = getLook(id);
   const { isFav, toggle } = useFavorites();
@@ -52,7 +63,9 @@ export default function LookPage({ id }: { id: string }) {
             <div>
               <div className="zone">{tpl.zones[s.zone]?.label ?? s.zone}</div>
               <CellRef refStr={s.cell} />
-              <div className="how">{s.how}</div>
+              <div className="how rich">
+                <RichText text={s.how} />
+              </div>
             </div>
           </li>
         ))}
@@ -91,7 +104,9 @@ export default function LookPage({ id }: { id: string }) {
                   <div>
                     <b>{p?.name ?? lp.id}</b>
                     <div className="muted">{tpl.zones[lp.zone]?.label ?? lp.zone}</div>
-                    <div className="how">{lp.how}</div>
+                    <div className="how rich">
+                      <RichText text={lp.how} />
+                    </div>
                   </div>
                 </li>
               );
@@ -124,10 +139,8 @@ export default function LookPage({ id }: { id: string }) {
       {look.alt && (
         <section className="panel alt">
           <h3>Варіанти</h3>
-          <p>
-            {look.alt.split(REF_RE).map((part, i) =>
-              i % 2 === 1 ? <CellRef key={i} refStr={part} short /> : <Fragment key={i}>{part}</Fragment>
-            )}
+          <p className="rich">
+            <RichText text={look.alt} />
           </p>
         </section>
       )}

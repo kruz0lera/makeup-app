@@ -70,6 +70,7 @@ for (const l of data.looks ?? []) {
     if (!zones[s.zone]) err(`${sw}: зони "${s.zone}" немає в eye_template.zones`);
     if (!s.how) err(`${sw}: немає how`);
     checkRef(s.cell, sw);
+    for (const m of (s.how ?? '').matchAll(/([a-z][a-z0-9_-]*):(\d+)/gi)) checkRef(m[0], `${sw}, how`);
   }
   // туш
   if (!l.mascara) err(`${where}: немає mascara`);
