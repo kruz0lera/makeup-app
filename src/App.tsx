@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import TabIcon from './components/TabIcon';
 import LooksPage from './pages/LooksPage';
 import LookPage from './pages/LookPage';
 import PalettesPage from './pages/PalettesPage';
@@ -45,19 +46,19 @@ export default function App() {
       </main>
       <nav className="tabbar">
         <a href="#/" className={tab === 'looks' ? 'active' : ''}>
-          <span aria-hidden>👁</span>Очі
+          <TabIcon name="eyes" />Очі
         </a>
         <a href="#/face" className={tab === 'face' ? 'active' : ''}>
-          <span aria-hidden>◡</span>Обличчя
+          <TabIcon name="face" />Обличчя
         </a>
         <a href="#/palettes" className={tab === 'palettes' ? 'active' : ''}>
-          <span aria-hidden>🎨</span>Палетки
+          <TabIcon name="palettes" />Палетки
         </a>
         <a href="#/pencils" className={tab === 'pencils' ? 'active' : ''}>
-          <span aria-hidden>✎</span>Олівці
+          <TabIcon name="pencils" />Олівці
         </a>
         <a href="#/base" className={tab === 'base' ? 'active' : ''}>
-          <span aria-hidden>✦</span>База
+          <TabIcon name="base" />База
         </a>
       </nav>
     </div>
