@@ -74,3 +74,33 @@ export function paletteGradient(id: string): string {
   const hexes = [...new Set(p.cells.map((c) => c.hex))].sort((a, b) => lum(b) - lum(a));
   return `linear-gradient(90deg, ${hexes.join(', ')})`;
 }
+
+/** Зони схеми без «між віями» — щоб порівнювати форму, а не дрібниці. */
+function schemeZones(look: Pick<Look, 'steps'>): Set<string> {
+  return new Set(look.steps.map((s) => s.zone).filter((z) => z !== 'tight'));
+}
+
+/** Ті самі або дуже схожі схеми в інших кольорах — як колори одягу в каталозі. */
+export function sameSchemeLooks(look: Look, limit = 8): Look[] {
+  const a = schemeZones(look);
+  return data.looks
+    .filter((o) => o.id !== look.id)
+    .map((o) => {
+      const b = schemeZones(o);
+      let inter = 0;
+      for (const z of a) if (b.has(z)) inter++;
+      return { o, score: inter / (a.size + b.size - inter) };
+    })
+    .filter((x) => x.score >= 0.75)
+    .sort((x, y) => y.score - x.score)
+    .slice(0, limit)
+    .map((x) => x.o);
+}
+
+/** Кругла «тканинна» плашка з кольорів образу. */
+export function lookSwatch(look: Pick<Look, 'steps'>): string {
+  const c = lookColors(look);
+  if (c.length === 1) return c[0];
+  const step = 100 / c.length;
+  return `conic-gradient(${c.map((h, i) => `${h} ${(i * step).toFixed(1)}% ${((i + 1) * step).toFixed(1)}%`).join(', ')})`;
+}

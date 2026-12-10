@@ -2,7 +2,7 @@ import CellRef from '../components/CellRef';
 import EyeDiagram from '../components/EyeDiagram';
 import PaletteGrid from '../components/PaletteGrid';
 import RichText from '../components/RichText';
-import { getLook, getMascara, getPencil, getPalette, lookPaletteIds, resolveRef, tpl } from '../lib/data';
+import { getLook, getMascara, getPencil, getPalette, lookPaletteIds, lookSwatch, resolveRef, sameSchemeLooks, tpl } from '../lib/data';
 import { useFavorites, useOwned } from '../lib/storage';
 
 export default function LookPage({ id }: { id: string }) {
@@ -42,6 +42,29 @@ export default function LookPage({ id }: { id: string }) {
       <div className="eye-wrap">
         <EyeDiagram look={look} />
       </div>
+
+      {(() => {
+        const twins = sameSchemeLooks(look);
+        if (!twins.length) return null;
+        return (
+          <section className="variants" aria-label="Ця схема в інших кольорах">
+            <h2 className="variants-title">Ця схема в інших кольорах</h2>
+            <div className="variants-row">
+              {[look, ...twins].map((v) => (
+                <a
+                  key={v.id}
+                  href={`#/look/${v.id}`}
+                  className={`variant${v.id === look.id ? ' on' : ''}`}
+                  aria-current={v.id === look.id ? 'page' : undefined}
+                >
+                  <span className="variant-swatch" style={{ background: lookSwatch(v) }} />
+                  <span className="variant-name">{v.name}</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        );
+      })()}
 
       <ol className="legend">
         {look.steps.map((s) => (
