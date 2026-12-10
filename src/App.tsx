@@ -4,6 +4,8 @@ import LookPage from './pages/LookPage';
 import PalettesPage from './pages/PalettesPage';
 import BasePage from './pages/BasePage';
 import PencilsPage from './pages/PencilsPage';
+import FacePage from './pages/FacePage';
+import FaceLookPage from './pages/FaceLookPage';
 
 const route = () => window.location.hash.replace(/^#/, '') || '/';
 
@@ -19,13 +21,18 @@ export default function App() {
   }, []);
 
   const lookMatch = /^\/look\/(.+)$/.exec(path);
-  const tab = path.startsWith('/palettes') ? 'palettes' : path.startsWith('/pencils') ? 'pencils' : path.startsWith('/base') ? 'base' : 'looks';
+  const faceMatch = /^\/face\/(.+)$/.exec(path);
+  const tab = path.startsWith('/face') ? 'face' : path.startsWith('/palettes') ? 'palettes' : path.startsWith('/pencils') ? 'pencils' : path.startsWith('/base') ? 'base' : 'looks';
 
   return (
     <div className="app">
       <main className="content">
         {lookMatch ? (
           <LookPage id={decodeURIComponent(lookMatch[1])} />
+        ) : faceMatch ? (
+          <FaceLookPage id={decodeURIComponent(faceMatch[1])} />
+        ) : tab === 'face' ? (
+          <FacePage />
         ) : tab === 'palettes' ? (
           <PalettesPage />
         ) : tab === 'pencils' ? (
@@ -38,7 +45,10 @@ export default function App() {
       </main>
       <nav className="tabbar">
         <a href="#/" className={tab === 'looks' ? 'active' : ''}>
-          <span aria-hidden>👁</span>Образи
+          <span aria-hidden>👁</span>Очі
+        </a>
+        <a href="#/face" className={tab === 'face' ? 'active' : ''}>
+          <span aria-hidden>◡</span>Обличчя
         </a>
         <a href="#/palettes" className={tab === 'palettes' ? 'active' : ''}>
           <span aria-hidden>🎨</span>Палетки

@@ -83,6 +83,52 @@ export interface Look {
   pencils?: LookPencil[];
 }
 
+export interface FaceZone {
+  label: string;
+  kind: 'contour' | 'blush' | 'light';
+  d: string;
+  opacity: number;
+  label_at: [number, number];
+  mirror?: boolean;
+}
+
+export interface FaceTemplate {
+  viewBox: string;
+  mirror_x: number;
+  skin: string;
+  line: string;
+  face: string;
+  neck: string;
+  hair: { d: string; fill: string };
+  brow: { d: string; stroke: string; width: number };
+  eye: string;
+  iris: { cx: number; cy: number; r: number; fill: string; pupil_r: number };
+  nose: string;
+  lips: { d: string; fill: string };
+  lift_arrow: { from: [number, number]; to: [number, number]; note?: string };
+  zones: Record<string, FaceZone>;
+}
+
+export interface FaceStep extends Step {
+  asym?: boolean;
+}
+
+export interface FaceLook {
+  id: string;
+  name: string;
+  intensity: string;
+  guide: boolean;
+  idea: string;
+  steps: FaceStep[];
+  alt?: string;
+}
+
+export interface Rule {
+  title: string;
+  text: string;
+  instead?: string;
+}
+
 export interface MakeupData {
   meta: {
     version: number;
@@ -94,8 +140,13 @@ export interface MakeupData {
     mascara_rules: string;
     pencils: Pencil[];
     pencil_rules: string;
+    face_notes: string;
+    face_asymmetry: string;
+    face_rules: { emphasize: Rule[]; avoid: Rule[] };
   };
   palettes: Palette[];
   eye_template: EyeTemplate;
   looks: Look[];
+  face_template: FaceTemplate;
+  face_looks: FaceLook[];
 }

@@ -3,6 +3,8 @@ import type { Cell, Look, MakeupData, Palette } from '../types';
 
 export const data = raw as unknown as MakeupData;
 export const tpl = data.eye_template;
+export const faceTpl = data.face_template;
+export const getFaceLook = (id: string) => data.face_looks.find((l) => l.id === id);
 
 const paletteMap = new Map(data.palettes.map((p) => [p.id, p]));
 export const getPalette = (id: string) => paletteMap.get(id);
@@ -37,12 +39,12 @@ export function positionText(p: Palette, index: number): string {
 }
 
 /** Палетки, що використовуються в образі, у порядку першої появи в кроках. */
-export function lookPaletteIds(look: Look): string[] {
+export function lookPaletteIds(look: Pick<Look, 'steps'>): string[] {
   return [...new Set(look.steps.map((s) => s.cell.split(':')[0]))];
 }
 
 /** Унікальні відтінки образу для кольорових крапок. */
-export function lookColors(look: Look): string[] {
+export function lookColors(look: Pick<Look, 'steps'>): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
   for (const s of look.steps) {

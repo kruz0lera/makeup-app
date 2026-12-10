@@ -1,6 +1,6 @@
 import Chip from '../components/Chip';
 import EyeDiagram from '../components/EyeDiagram';
-import { data, lookColors, lookPaletteIds } from '../lib/data';
+import { data, getPalette, lookColors, lookPaletteIds } from '../lib/data';
 import { useFavorites, useOwned, useStored } from '../lib/storage';
 
 interface Filters {
@@ -27,23 +27,33 @@ export default function LooksPage() {
   const upd = (patch: Partial<Filters>) => setF({ ...f, ...patch });
 
   // У межах групи — «будь-який з вибраних», між групами — «і».
-  const looks = data.looks.filter((l) => {
+  // Палетки — «що є під рукою»: образ показуємо, лише якщо ВСІ його палетки вибрані.
+  const missingOf = (pids: string[]) => pids.filter((p) => !f.palettes.includes(p));
+  const passesOthers = (l: (typeof data.looks)[number]) => {
     const pids = lookPaletteIds(l);
     if (f.vibes.length && !l.vibes.some((v) => f.vibes.includes(v))) return false;
     if (f.intensity.length && !f.intensity.includes(l.intensity)) return false;
-    if (f.palettes.length && !pids.some((p) => f.palettes.includes(p))) return false;
     if (f.mascara.length && !f.mascara.includes(l.mascara.top)) return false;
     if (f.pencilOnly && !l.pencils?.length) return false;
     if (f.ownedOnly && !pids.every(isOwned)) return false;
     if (f.favOnly && !isFav(l.id)) return false;
     return true;
-  });
+  };
+  const looks = data.looks.filter((l) => passesOthers(l) && (!f.palettes.length || !missingOf(lookPaletteIds(l)).length));
+  // Образи, яким бракує рівно однієї палетки, — підказка, що додати.
+  const nearMiss = f.palettes.length
+    ? data.looks
+        .filter((l) => passesOthers(l))
+        .map((l) => ({ l, miss: missingOf(lookPaletteIds(l)) }))
+        .filter((x) => x.miss.length === 1)
+    : [];
+  const usedPalettes = new Set(data.looks.flatMap((l) => lookPaletteIds(l)));
   const active = f.vibes.length + f.intensity.length + f.palettes.length + f.mascara.length + (f.pencilOnly ? 1 : 0) + (f.ownedOnly ? 1 : 0) + (f.favOnly ? 1 : 0);
 
   return (
     <>
       <header className="page-head">
-        <h1>Образи</h1>
+        <h1>Очі</h1>
         <span className="muted">
           {looks.length} з {data.looks.length}
           {active > 0 && (
@@ -89,7 +99,7 @@ export default function LooksPage() {
         </div>
         <div className="chip-row">
           {data.palettes
-            .filter((p) => p.type.includes('eyes'))
+            .filter((p) => usedPalettes.has(p.id))
             .map((p) => (
               <Chip key={p.id} on={f.palettes.includes(p.id)} onClick={() => upd({ palettes: toggleIn(f.palettes, p.id) })}>
                 {p.name}
@@ -99,7 +109,12 @@ export default function LooksPage() {
         </div>
       </section>
 
-      {looks.length === 0 && <p className="empty">Нічого не знайдено — спробуйте прибрати якийсь фільтр.</p>}
+      {f.palettes.length > 0 && <p className="muted small hint">Показую образи, для яких вистачає вибраних палеток.</p>}
+      {looks.length === 0 && (
+        <p className="empty">
+          {f.palettes.length ? 'Лише з цими палетками образів поки немає.' : 'Нічого не знайдено — спробуйте прибрати якийсь фільтр.'}
+        </p>
+      )}
 
       <ul className="cards">
         {looks.map((l) => {
@@ -133,6 +148,22 @@ export default function LooksPage() {
           );
         })}
       </ul>
+
+      {nearMiss.length > 0 && (
+        <section className="near">
+          <h3>Ще одна палетка — і можна</h3>
+          <ul className="near-list">
+            {nearMiss.map(({ l, miss }) => (
+              <li key={l.id}>
+                <a href={`#/look/${l.id}`}>{l.name}</a>
+                <button className="chip add" onClick={() => upd({ palettes: [...f.palettes, miss[0]] })}>
+                  + {getPalette(miss[0])?.name ?? miss[0]}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </>
   );
 }

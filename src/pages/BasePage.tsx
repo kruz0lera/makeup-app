@@ -23,6 +23,29 @@ export default function BasePage() {
         </ol>
       </section>
       <section className="panel">
+        <h3>Що підкреслювати</h3>
+        <ul className="rules">
+          {data.meta.face_rules.emphasize.map((r) => (
+            <li key={r.title}>
+              <b>{r.title}</b>
+              <div>{r.text}</div>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="panel">
+        <h3>Від чого обличчя виглядає втомленим</h3>
+        <ul className="rules">
+          {data.meta.face_rules.avoid.map((r) => (
+            <li key={r.title}>
+              <b>{r.title}</b>
+              <div>{r.text}</div>
+              {r.instead && <div className="muted">Замість цього: {r.instead}</div>}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="panel">
         <h3>Туш</h3>
         <p className="prose">{data.meta.mascara_rules}</p>
         <ul className="items">

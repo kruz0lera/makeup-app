@@ -99,6 +99,34 @@ function checkRef(ref, where) {
   else if (p.owned === false) warnings.push(`${where}: ${ref} — палетка owned=false`);
 }
 
+// Обличчя
+const faceZones = data.face_template?.zones ?? {};
+if (!data.face_template) err('немає face_template');
+const faceIds = new Set();
+for (const l of data.face_looks ?? []) {
+  const where = `образ обличчя "${l.id}"`;
+  if (!l.id || faceIds.has(l.id) || lookIds.has(l.id)) err(`${where}: id відсутній або повторюється`);
+  faceIds.add(l.id);
+  if (!l.name) err(`${where}: немає name`);
+  if (!l.idea) err(`${where}: немає idea`);
+  if (!intensities.has(l.intensity)) err(`${where}: intensity "${l.intensity}" немає в meta.intensity`);
+  if (typeof l.guide !== 'boolean') err(`${where}: guide має бути true/false`);
+  const letters = new Set();
+  for (const st of l.steps ?? []) {
+    const sw = `${where}, крок ${st.letter}`;
+    if (!st.letter || letters.has(st.letter)) err(`${sw}: літера відсутня або повторюється`);
+    letters.add(st.letter);
+    if (!faceZones[st.zone]) err(`${sw}: зони "${st.zone}" немає в face_template.zones`);
+    if (st.asym && faceZones[st.zone]?.mirror === false) err(`${sw}: asym для зони без дзеркала`);
+    if (!st.how) err(`${sw}: немає how`);
+    checkRef(st.cell, sw);
+    for (const m of (st.how ?? '').matchAll(/([a-z][a-z0-9_-]*):(\d+)/gi)) checkRef(m[0], `${sw}, how`);
+  }
+  if (!l.steps?.length) err(`${where}: немає steps`);
+  for (const m of (l.alt ?? '').matchAll(/([a-z][a-z0-9_-]*):(\d+)/gi)) checkRef(m[0], `${where}, alt`);
+}
+for (const m of (data.meta?.face_notes ?? '').matchAll(/([a-z][a-z0-9_-]*):(\d+)/gi)) checkRef(m[0], 'meta.face_notes');
+
 const nLooks = data.looks?.length ?? 0;
 if (warnings.length) console.log(`ℹ ${warnings.length} посилань на палетки, яких ще немає (owned=false) — це не помилка.`);
 if (errors.length) {
@@ -106,4 +134,4 @@ if (errors.length) {
   for (const e of errors) console.error('  • ' + e);
   process.exit(1);
 }
-console.log(`✓ Дані коректні: ${palettes.size} палеток, ${nLooks} образів.`);
+console.log(`✓ Дані коректні: ${palettes.size} палеток, ${nLooks} образів очей, ${faceIds.size} образи обличчя.`);

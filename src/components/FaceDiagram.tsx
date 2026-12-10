@@ -1,0 +1,125 @@
+import { useId } from 'react';
+import { faceTpl as t, resolveRef } from '../lib/data';
+import type { FaceLook } from '../types';
+
+/** Наскільки легше наноситься асиметричний крок на чіткішій стороні (права половина схеми). */
+const ASYM_LIGHTER = 0.5;
+
+interface Props {
+  look?: FaceLook;
+  mini?: boolean;
+}
+
+export default function FaceDiagram({ look, mini = false }: Props) {
+  const uid = useId().replace(/:/g, '');
+  const mirror = `translate(${t.mirror_x} 0) scale(-1 1)`;
+  const steps = (look?.steps ?? [])
+    .map((s) => ({ ...s, z: t.zones[s.zone], hex: resolveRef(s.cell)?.cell.hex ?? '#999' }))
+    .filter((s) => s.z);
+  const hasAsym = steps.some((s) => s.asym);
+  const ids = { clip: `fclip-${uid}`, soft: `fsoft-${uid}`, softer: `fsofter-${uid}`, arrow: `farrow-${uid}` };
+
+  const half = (flip: boolean) => (
+    <g transform={flip ? mirror : undefined}>
+      <path d={t.brow.d} fill="none" stroke={t.brow.stroke} strokeWidth={t.brow.width} strokeLinecap="round" />
+      <path d={t.eye} fill="#fffaf7" stroke={t.line} strokeWidth={1.2} />
+      <circle cx={t.iris.cx} cy={t.iris.cy} r={t.iris.r} fill={t.iris.fill} />
+      <circle cx={t.iris.cx} cy={t.iris.cy} r={t.iris.pupil_r} fill="#2b2220" />
+    </g>
+  );
+
+  return (
+    <svg viewBox={t.viewBox} className={mini ? 'face face-mini' : 'face'} role="img" aria-label={look ? `Схема: ${look.name}` : 'Схема обличчя'}>
+      <defs>
+        <clipPath id={ids.clip}>
+          <path d={t.face} />
+        </clipPath>
+        <filter id={ids.soft} x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation={mini ? 3 : 4} />
+        </filter>
+        <filter id={ids.softer} x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation={1.6} />
+        </filter>
+        <marker id={ids.arrow} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 Z" fill="#6b5040" />
+        </marker>
+      </defs>
+
+      <path d={t.neck} fill={t.skin} stroke={t.line} strokeWidth={1.2} />
+      <path d={t.face} fill={t.skin} stroke={t.line} strokeWidth={1.6} />
+
+      {/* зони кольору — м'які, в межах обличчя */}
+      <g clipPath={`url(#${ids.clip})`}>
+        {steps.map((s) => {
+          const filter = `url(#${s.z.kind === 'light' ? ids.softer : ids.soft})`;
+          const right = s.asym ? s.z.opacity * ASYM_LIGHTER : s.z.opacity;
+          return (
+            <g key={s.letter} filter={filter}>
+              <path d={s.z.d} fill={s.hex} opacity={s.z.opacity} />
+              {s.z.mirror !== false && <path d={s.z.d} fill={s.hex} opacity={right} transform={mirror} />}
+              {/* світлі продукти на світлій шкірі майже не видно — додаємо легкий відблиск */}
+              {s.z.kind === 'light' && (
+                <>
+                  <path d={s.z.d} fill="#fff" opacity={0.55} />
+                  {s.z.mirror !== false && <path d={s.z.d} fill="#fff" opacity={0.55} transform={mirror} />}
+                </>
+              )}
+            </g>
+          );
+        })}
+      </g>
+
+      <path d={t.hair.d} fill={t.hair.fill} />
+      {half(false)}
+      {half(true)}
+      <path d={t.nose} fill="none" stroke={t.line} strokeWidth={1.6} strokeLinecap="round" />
+      <path d={t.lips.d} fill={t.lips.fill} />
+
+      {!mini && (
+        <>
+          {/* пунктирні контури використаних зон (ліва половина) */}
+          <g fill="none" stroke="#6b5040" strokeWidth={0.8} strokeDasharray="3 3" opacity={0.5}>
+            {steps.map((s) => (
+              <path key={s.letter} d={s.z.d} />
+            ))}
+          </g>
+
+          {look?.guide && (
+            <line
+              x1={t.lift_arrow.from[0]}
+              y1={t.lift_arrow.from[1]}
+              x2={t.lift_arrow.to[0]}
+              y2={t.lift_arrow.to[1]}
+              stroke="#6b5040"
+              strokeWidth={1.3}
+              strokeDasharray="5 4"
+              markerEnd={`url(#${ids.arrow})`}
+            />
+          )}
+
+          {hasAsym && (
+            <g fontSize="11" fill="#6b5040" fontWeight="600">
+              <text x={14} y={262}>сильніше</text>
+              <text x={286} y={262} textAnchor="end">легше</text>
+            </g>
+          )}
+
+          {steps.map((s, i) => {
+            // кілька кроків в одній зоні — зсуваємо літеру
+            const dup = steps.slice(0, i).filter((p) => p.zone === s.zone).length;
+            const [x, y] = s.z.label_at;
+            const w = Math.max(16, s.letter.length * 8 + 8);
+            return (
+              <g key={s.letter} transform={`translate(${x + dup * 20} ${y})`}>
+                <rect x={-w / 2} y={-8} width={w} height={16} rx={8} fill="#fff" stroke={s.hex} strokeWidth={2} />
+                <text textAnchor="middle" dominantBaseline="central" fontSize="10.5" fontWeight="700" fill="#3b302b">
+                  {s.letter}
+                </text>
+              </g>
+            );
+          })}
+        </>
+      )}
+    </svg>
+  );
+}

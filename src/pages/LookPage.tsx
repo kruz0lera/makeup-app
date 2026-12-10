@@ -1,20 +1,9 @@
-import { Fragment } from 'react';
 import CellRef from '../components/CellRef';
 import EyeDiagram from '../components/EyeDiagram';
 import PaletteGrid from '../components/PaletteGrid';
-import { REF_RE, getLook, getMascara, getPencil, getPalette, lookPaletteIds, resolveRef, tpl } from '../lib/data';
+import RichText from '../components/RichText';
+import { getLook, getMascara, getPencil, getPalette, lookPaletteIds, resolveRef, tpl } from '../lib/data';
 import { useFavorites, useOwned } from '../lib/storage';
-
-/** Текст із посиланнями "paletteId:index" → кружечок кольору з позицією. */
-function RichText({ text }: { text: string }) {
-  return (
-    <>
-      {text.split(REF_RE).map((part, i) =>
-        i % 2 === 1 ? <CellRef key={i} refStr={part} short /> : <Fragment key={i}>{part}</Fragment>
-      )}
-    </>
-  );
-}
 
 export default function LookPage({ id }: { id: string }) {
   const look = getLook(id);

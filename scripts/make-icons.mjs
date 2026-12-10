@@ -3,7 +3,11 @@ import { writeFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-const BG = hex('#efe4dc'), WHITE = hex('#fffaf7'), LINE = hex('#4a3428'), IRIS = hex('#7f97a3'), PUPIL = hex('#2b2220'), LID = hex('#d8b2a0');
+const BG = hex('#f4efe8'), INK = hex('#2f2622'), EYE = hex('#f4efe8');
+
+// Квітка з 7 пелюстками й оком у центрі. Радіус пелюсток у полярних координатах.
+const PETALS = 7, ROT = -Math.PI / 2;
+const petalR = (a) => 0.3 + 0.32 * Math.pow(Math.abs(Math.cos((PETALS / 2) * (a - ROT))), 0.55);
 
 function draw(size) {
   const px = Buffer.alloc(size * size * 3);
@@ -23,20 +27,25 @@ function draw(size) {
 }
 
 function color(u, v) {
-  // мигдалеподібне око: верх і низ — параболи
-  const top = 0.08 - 0.5 * (1 - u * u / 0.42);
-  const bot = 0.08 + 0.3 * (1 - u * u / 0.42);
-  const inEye = Math.abs(u) < 0.648 && v > top && v < bot;
-  const lid = Math.abs(u) < 0.7 && v > top - 0.22 && v < top && v < 0.05;
-  const d = Math.hypot(u, v - 0.02);
-  if (inEye) {
-    if (d < 0.11) return PUPIL;
-    if (d < 0.26) return IRIS;
-    if (v - top < 0.045) return LINE;
-    return WHITE;
+  const r = Math.hypot(u, v), a = Math.atan2(v, u);
+  if (r > petalR(a)) return BG;
+  // око: мигдаль із зіницею
+  const EW = 0.26, EH = 0.13;
+  if (Math.abs(u) < EW && Math.abs(v) < EH * (1 - (u / EW) ** 2)) {
+    return Math.hypot(u, v) < 0.075 ? INK : EYE;
   }
-  if (lid) return LID;
-  return BG;
+  return INK;
+}
+
+/** Той самий малюнок векторно — для favicon.svg. */
+function svg() {
+  const pts = [];
+  for (let i = 0; i < 360; i++) {
+    const a = (i / 360) * Math.PI * 2, r = petalR(a) * 30;
+    pts.push(`${(32 + r * Math.cos(a)).toFixed(2)} ${(32 + r * Math.sin(a)).toFixed(2)}`);
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#f4efe8"/><path d="M${pts.join(' L')} Z" fill="#2f2622"/><path d="M24.2 32 Q32 24.2 39.8 32 Q32 39.8 24.2 32 Z" fill="#f4efe8"/><circle cx="32" cy="32" r="2.3" fill="#2f2622"/></svg>
+`;
 }
 
 function png(size, rgb) {
@@ -57,4 +66,5 @@ function png(size, rgb) {
 
 for (const [name, size] of [['icon-192.png', 192], ['icon-512.png', 512], ['apple-touch-icon.png', 180]])
   writeFileSync(new URL(`../public/${name}`, import.meta.url), draw(size));
+writeFileSync(new URL('../public/favicon.svg', import.meta.url), svg());
 console.log('іконки збережено в public/');

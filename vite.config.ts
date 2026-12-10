@@ -13,9 +13,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['apple-touch-icon.png', 'favicon.svg'],
       manifest: {
-        name: 'Шпаргалка макіяжу очей',
-        short_name: 'Макіяж',
-        description: 'Образи, схеми та палетки — офлайн',
+        name: 'Примірка — макіяж очей і обличчя',
+        short_name: 'Примірка',
+        description: 'Образи очей і обличчя, схеми та палетки — офлайн',
         lang: 'uk',
         theme_color: '#faf6f2',
         background_color: '#faf6f2',
