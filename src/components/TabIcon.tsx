@@ -6,7 +6,12 @@ export default function TabIcon({ name }: { name: TabIconName }) {
     <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" className="tab-icon">
       {name === 'eyes' && <path d="M1.5 12C5.8 3.6 18.2 3.6 22.5 12C18.2 20.4 5.8 20.4 1.5 12Z" fill="currentColor" />}
       {name === 'face' && (
-        <path d="M12 2.5C16.6 2.5 19 6.3 19 11.2C19 16.8 15.8 21.5 12 21.5C8.2 21.5 5 16.8 5 11.2C5 6.3 7.4 2.5 12 2.5Z" fill="currentColor" />
+        // овал обличчя з вирізаною чотирикутною зіркою (evenodd робить зірку «діркою»)
+        <path
+          d="M12 2.5C16.6 2.5 19 6.3 19 11.6C19 17.2 15.8 21.5 12 21.5C8.2 21.5 5 17.2 5 11.6C5 6.3 7.4 2.5 12 2.5Z M12 5.6C12.6 9.6 13.7 11.4 16.7 12C13.7 12.6 12.6 14.4 12 18.4C11.4 14.4 10.3 12.6 7.3 12C10.3 11.4 11.4 9.6 12 5.6Z"
+          fill="currentColor"
+          fillRule="evenodd"
+        />
       )}
       {name === 'palettes' && (
         <g fill="currentColor">
