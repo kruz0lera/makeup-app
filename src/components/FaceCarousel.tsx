@@ -5,6 +5,7 @@ import FaceDiagram, { type FaceView } from './FaceDiagram';
 
 const SLIDES: { view: FaceView; title: string }[] = [
   { view: 'front', title: 'Анфас' },
+  { view: 'side', title: 'Збоку: повніша сторона' },
   { view: 'zoom', title: 'Крупно: повніша сторона' },
 ];
 

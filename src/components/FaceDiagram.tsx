@@ -6,7 +6,7 @@ import type { FaceLook } from '../types';
 const ASYM_LIGHTER = 0.5;
 
 /** front — анфас; zoom — крупно повніша сторона. */
-export type FaceView = 'front' | 'zoom';
+export type FaceView = 'front' | 'side' | 'zoom';
 
 interface Props {
   look?: FaceLook;
@@ -29,6 +29,8 @@ export default function FaceDiagram({ look, mini = false, view = 'front', arrows
     .filter((s) => s.z);
   const hasAsym = steps.some((s) => s.asym);
   const ids = { clip: `fclip-${uid}`, soft: `fsoft-${uid}`, softer: `fsofter-${uid}`, arrow: `farrow-${uid}`, barrow: `fbarrow-${uid}` };
+
+  if (view === 'side' && !mini && t.profile) return <FaceSide look={look} steps={steps} uid={uid} arrows={arrows} />;
 
   const half = (flip: boolean) => (
     <g transform={flip ? mirror : undefined}>
@@ -156,6 +158,79 @@ export default function FaceDiagram({ look, mini = false, view = 'front', arrows
           })}
         </>
       )}
+    </svg>
+  );
+}
+
+type SideStep = { letter: string; zone: string; z: { kind: string; opacity: number }; hex: string };
+
+/** Вигляд збоку — повніша сторона; окремий малюнок із face_template.profile. */
+function FaceSide({ look, steps, uid, arrows }: { look?: FaceLook; steps: SideStep[]; uid: string; arrows: boolean }) {
+  const p = t.profile!;
+  const id = (k: string) => `side-${k}-${uid}`;
+  const shown = steps.filter((s) => p.zones[s.zone]);
+  return (
+    <svg viewBox={t.viewBox} className="face" role="img" aria-label={look ? `Схема збоку: ${look.name}` : 'Схема обличчя збоку'}>
+      <defs>
+        <clipPath id={id('clip')}>
+          <path d={p.skin} />
+        </clipPath>
+        <filter id={id('soft')} x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation={4} />
+        </filter>
+        <filter id={id('softer')} x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation={1.6} />
+        </filter>
+        <marker id={id('arrow')} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+          <path d="M1 1 L9 5 L1 9" fill="none" stroke="#6b5040" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </marker>
+      </defs>
+
+      <path d={p.skin} fill={t.skin} stroke={t.line} strokeWidth={1.6} strokeLinejoin="round" />
+      <g clipPath={`url(#${id('clip')})`}>
+        {shown.map((s) => (
+          <g key={s.letter} filter={`url(#${id(s.z.kind === 'light' ? 'softer' : 'soft')})`}>
+            <path d={p.zones[s.zone].d} fill={s.hex} opacity={s.z.opacity} />
+            {s.z.kind === 'light' && <path d={p.zones[s.zone].d} fill="#fff" opacity={0.55} />}
+          </g>
+        ))}
+      </g>
+      <path d={p.jaw} fill="none" stroke={t.line} strokeWidth={1} opacity={0.6} strokeLinecap="round" />
+      <path d={p.hair} fill={t.hair.fill} />
+      <path d={p.ear} fill={t.skin} stroke={t.line} strokeWidth={1.2} />
+      <path d={p.brow.d} fill="none" stroke={p.brow.stroke} strokeWidth={p.brow.width} strokeLinecap="round" />
+      <path d={p.eye} fill="#fffaf7" stroke={t.line} strokeWidth={1.1} />
+      <ellipse cx={p.iris.cx} cy={p.iris.cy} rx={p.iris.rx} ry={p.iris.ry} fill={t.iris.fill} />
+      <path d={p.nostril} fill="none" stroke={t.line} strokeWidth={1.3} strokeLinecap="round" />
+      <path d={p.lips} fill={t.lips.fill} />
+
+      <g fill="none" stroke="#6b5040" strokeWidth={0.8} strokeDasharray="3 3" opacity={0.5}>
+        {shown.map((s) => (
+          <path key={s.letter} d={p.zones[s.zone].d} />
+        ))}
+      </g>
+      {arrows && (
+        <g stroke="#6b5040" strokeWidth={1.1} strokeDasharray="3 2.5" strokeLinecap="round" fill="none" opacity={0.75}>
+          {shown.flatMap((s) =>
+            p.zones[s.zone].arrows.map(([x1, y1, x2, y2], j) => (
+              <line key={`${s.letter}-${j}`} x1={x1} y1={y1} x2={x2} y2={y2} markerEnd={`url(#${id('arrow')})`} />
+            )),
+          )}
+        </g>
+      )}
+      {shown.map((s, i) => {
+        const dup = shown.slice(0, i).filter((q) => q.zone === s.zone).length;
+        const [x, y] = p.zones[s.zone].label_at;
+        const w = Math.max(16, s.letter.length * 8 + 8);
+        return (
+          <g key={s.letter} transform={`translate(${x + dup * 20} ${y})`}>
+            <rect x={-w / 2} y={-8} width={w} height={16} rx={8} fill="#fff" stroke={s.hex} strokeWidth={2} />
+            <text textAnchor="middle" dominantBaseline="central" fontSize="10.5" fontWeight="700" fill="#3b302b">
+              {s.letter}
+            </text>
+          </g>
+        );
+      })}
     </svg>
   );
 }

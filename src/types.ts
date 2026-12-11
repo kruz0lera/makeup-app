@@ -109,6 +109,21 @@ export interface FaceTemplate {
   lips: { d: string; fill: string };
   lift_arrow: { from: [number, number]; to: [number, number]; note?: string };
   zones: Record<string, FaceZone>;
+  /** Вигляд збоку (повніша сторона) — окремий малюнок з тими самими ключами зон. */
+  profile?: FaceProfile;
+}
+
+export interface FaceProfile {
+  skin: string;
+  hair: string;
+  jaw: string;
+  ear: string;
+  brow: { d: string; stroke: string; width: number };
+  eye: string;
+  iris: { cx: number; cy: number; rx: number; ry: number };
+  nostril: string;
+  lips: string;
+  zones: Record<string, { d: string; label_at: [number, number]; arrows: [number, number, number, number][] }>;
 }
 
 export interface FaceStep extends Step {

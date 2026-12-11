@@ -106,6 +106,8 @@ for (const [k, z] of Object.entries(faceZones)) {
   if (z.blend && (!z.blend.text || !Array.isArray(z.blend.arrows) || z.blend.arrows.some((a) => a.length !== 4 || a.some((n) => typeof n !== 'number'))))
     err(`face_template.zones.${k}.blend: потрібні text і arrows [[x1,y1,x2,y2]]`);
 }
+for (const k of Object.keys(data.face_template?.profile?.zones ?? {}))
+  if (!faceZones[k]) err(`face_template.profile.zones.${k}: такої зони немає в zones`);
 const faceIds = new Set();
 for (const l of data.face_looks ?? []) {
   const where = `образ обличчя "${l.id}"`;
