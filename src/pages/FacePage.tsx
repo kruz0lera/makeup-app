@@ -15,7 +15,7 @@ export default function FacePage() {
   const { isFav, toggle } = useFavorites();
   return (
     <>
-      <p className="page-sub">Скульптор, рум'яна й світло під ваш овал. Відкрийте образ — схему можна гортати: анфас, збоку, крупно.</p>
+      <p className="page-sub">Скульптор, рум'яна й світло під твій овал. Відкрий образ і гортай схему: анфас, збоку, крупно.</p>
       <header className="page-head">
         <h1>Обличчя</h1>
       </header>

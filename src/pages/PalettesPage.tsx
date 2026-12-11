@@ -6,7 +6,7 @@ export default function PalettesPage() {
   const { isOwned, setOwned } = useOwned();
   return (
     <>
-      <p className="page-sub">Вимкніть «є в мене», якщо палетки немає під рукою, — фільтр «Тільки з тим, що в мене є» це врахує.</p>
+      <p className="page-sub">Вимкни «є в мене», якщо палетка зараз у подруги чи в іншій сумці, — фільтр «Тільки з тим, що в мене є» це врахує.</p>
       <header className="page-head">
         <h1>Мої палетки</h1>
       </header>

@@ -82,11 +82,25 @@ export default function LooksPage() {
   return (
     <>
       <p className="page-sub">
-        Виберіть палетки, що під рукою, — покажу образи лише з ними. Решта фільтрів звужує вибір. Торкніться образу — там схема ока й кроки по черзі.
+        Обери палетки, що під рукою, — покажу образи лише з ними. Решта фільтрів звужує вибір. Не можеш визначитися — тисни 🎲.
       </p>
       <header className="page-head">
         <h1>Очі</h1>
         <span className="muted">
+          {looks.length > 0 && (
+            <button
+              type="button"
+              className="dice"
+              aria-label="Здивуй мене: випадковий образ"
+              title="Здивуй мене"
+              onClick={() => {
+                const l = looks[Math.floor(Math.random() * looks.length)];
+                window.location.hash = `#/look/${l.id}`;
+              }}
+            >
+              🎲
+            </button>
+          )}
           {looks.length} з {data.looks.length}
           {active > 0 && (
             <button className="link" onClick={() => setF(EMPTY)}>
@@ -196,12 +210,12 @@ export default function LooksPage() {
       })()}
       {f.palettes.length > 0 && (
         <p className="muted small hint">
-          <b>{f.palettes.map((id) => getPalette(id)?.name ?? id).join(' + ')}</b> — показую образи, для яких цього вистачає.
+          <b>{f.palettes.map((id) => getPalette(id)?.name ?? id).join(' + ')}</b> — ось що з цього можна зробити.
         </p>
       )}
       {looks.length === 0 && (
         <p className="empty">
-          {f.palettes.length ? 'Лише з цими палетками образів поки немає.' : 'Нічого не знайдено — спробуйте прибрати якийсь фільтр.'}
+          {f.palettes.length ? 'Лише з цими палетками образів поки немає — додай ще одну або попроси мене придумати.' : 'Нічого не знайшлося — прибери якийсь фільтр, вони сьогодні суворі.'}
         </p>
       )}
 

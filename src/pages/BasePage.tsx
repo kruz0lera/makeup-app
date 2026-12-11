@@ -3,7 +3,7 @@ import { data } from '../lib/data';
 export default function BasePage() {
   return (
     <>
-      <p className="page-sub">Загальні правила для ваших очей і обличчя — підглядайте, коли складаєте щось своє.</p>
+      <p className="page-sub">Головні правила для твоїх очей і обличчя. Шпаргалка до шпаргалки — підглядай, коли вигадуєш щось своє.</p>
       <header className="page-head">
         <h1>База</h1>
       </header>

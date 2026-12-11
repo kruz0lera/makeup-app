@@ -161,6 +161,8 @@ export interface MakeupData {
     pencil_rules: string;
     face_notes: string;
     face_asymmetry: string;
+    /** Підбадьорливі фрази для шапки — одна випадкова. */
+    cheers?: string[];
     face_rules: { emphasize: Rule[]; avoid: Rule[] };
   };
   palettes: Palette[];

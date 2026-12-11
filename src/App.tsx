@@ -1,5 +1,12 @@
 import { useEffect, useState } from 'react';
 import TabIcon from './components/TabIcon';
+import { data } from './lib/data';
+
+const cheers = data.meta.cheers ?? [];
+const pick = (not?: string) => {
+  const pool = cheers.filter((c) => c !== not);
+  return pool[Math.floor(Math.random() * pool.length)] ?? '';
+};
 import LooksPage from './pages/LooksPage';
 import LookPage from './pages/LookPage';
 import PalettesPage from './pages/PalettesPage';
@@ -12,6 +19,7 @@ const route = () => window.location.hash.replace(/^#/, '') || '/';
 
 export default function App() {
   const [path, setPath] = useState(route);
+  const [cheer, setCheer] = useState(() => pick());
   useEffect(() => {
     const on = () => {
       setPath(route());
@@ -33,7 +41,9 @@ export default function App() {
             <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={40} height={40} />
             <div>
               <div className="brand-name">Eyedea</div>
-              <div className="brand-tag">шпаргалка макіяжу під ваші очі й обличчя</div>
+              <button type="button" className="brand-tag" onClick={() => setCheer(pick(cheer))} title="Ще одну">
+                {cheer || 'шпаргалка макіяжу під твої очі й обличчя'}
+              </button>
             </div>
           </header>
         )}
