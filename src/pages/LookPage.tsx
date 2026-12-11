@@ -4,6 +4,7 @@ import PaletteGrid from '../components/PaletteGrid';
 import RichText from '../components/RichText';
 import { getLook, getMascara, getPencil, getPalette, lookPaletteIds, lookSwatch, resolveRef, sameSchemeLooks, tpl } from '../lib/data';
 import { useFavorites, useOwned } from '../lib/storage';
+import { timeLabel } from './LooksPage';
 
 export default function LookPage({ id }: { id: string }) {
   const look = getLook(id);
@@ -30,6 +31,7 @@ export default function LookPage({ id }: { id: string }) {
       </header>
       <div className="meta-line">
         <span className="tag">{look.intensity}</span>
+        <span className="tag soft">⏱ {timeLabel(look.minutes)}</span>
         {look.vibes.map((v) => (
           <span key={v} className="tag soft">
             {v}

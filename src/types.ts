@@ -73,6 +73,8 @@ export interface Look {
   id: string;
   name: string;
   intensity: string;
+  /** Скільки часу займає: ≈5, ≈10 або 15+ хвилин. */
+  minutes: 5 | 10 | 15;
   vibes: string[];
   guide: boolean;
   midArrow: boolean;

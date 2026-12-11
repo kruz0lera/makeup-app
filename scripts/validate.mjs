@@ -55,6 +55,7 @@ for (const l of data.looks ?? []) {
   if (!l.name) err(`${where}: немає name`);
   if (!l.idea) err(`${where}: немає idea`);
   if (!intensities.has(l.intensity)) err(`${where}: intensity "${l.intensity}" немає в meta.intensity`);
+  if (![5, 10, 15].includes(l.minutes)) err(`${where}: minutes має бути 5, 10 або 15`);
   if (!Array.isArray(l.vibes) || !l.vibes.length) err(`${where}: vibes порожній`);
   for (const v of l.vibes ?? []) if (!vibes.has(v)) err(`${where}: vibe "${v}" немає в meta.vibes`);
   if (typeof l.guide !== 'boolean') err(`${where}: guide має бути true/false`);

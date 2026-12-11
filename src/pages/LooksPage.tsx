@@ -8,14 +8,22 @@ interface Filters {
   intensity: string[];
   palettes: string[];
   mascara: string[];
+  minutes: number[];
   pencilOnly: boolean;
   ownedOnly: boolean;
   favOnly: boolean;
 }
-const EMPTY: Filters = { vibes: [], intensity: [], palettes: [], mascara: [], pencilOnly: false, ownedOnly: false, favOnly: false };
+const EMPTY: Filters = { vibes: [], intensity: [], palettes: [], mascara: [], minutes: [], pencilOnly: false, ownedOnly: false, favOnly: false };
 
 /** «Темно-коричнева» → «туш коричнева» для компактного чіпа. */
 const mascaraLabel = (name: string) => 'туш ' + name.toLowerCase().replace(/^темно-/, '');
+
+const TIMES = [
+  { v: 5, label: '≈5 хв' },
+  { v: 10, label: '≈10 хв' },
+  { v: 15, label: '15+ хв' },
+] as const;
+export const timeLabel = (m: number) => TIMES.find((x) => x.v === m)?.label ?? '';
 
 const toggleIn = (arr: string[], v: string) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 
@@ -36,6 +44,7 @@ export default function LooksPage() {
     intensity: raw.intensity.filter((v) => known.intensity.has(v)),
     palettes: raw.palettes.filter((v) => known.palettes.has(v)),
     mascara: raw.mascara.filter((v) => known.mascara.has(v)),
+    minutes: (raw.minutes ?? []).filter((v) => TIMES.some((x) => x.v === v)),
   };
   const { isFav, toggle } = useFavorites();
   const { isOwned } = useOwned();
@@ -48,6 +57,7 @@ export default function LooksPage() {
     const pids = lookPaletteIds(l);
     if (f.vibes.length && !l.vibes.some((v) => f.vibes.includes(v))) return false;
     if (f.intensity.length && !f.intensity.includes(l.intensity)) return false;
+    if (f.minutes.length && !f.minutes.includes(l.minutes)) return false;
     if (f.mascara.length && !f.mascara.includes(l.mascara.top)) return false;
     if (f.pencilOnly && !l.pencils?.length) return false;
     if (f.ownedOnly && !pids.every(isOwned)) return false;
@@ -67,7 +77,7 @@ export default function LooksPage() {
         .sort((x, y) => Number(isOwned(y.miss[0])) - Number(isOwned(x.miss[0])))
     : [];
   const usedPalettes = new Set(data.looks.flatMap((l) => lookPaletteIds(l)));
-  const active = f.vibes.length + f.intensity.length + f.palettes.length + f.mascara.length + (f.pencilOnly ? 1 : 0) + (f.ownedOnly ? 1 : 0) + (f.favOnly ? 1 : 0);
+  const active = f.vibes.length + f.intensity.length + f.palettes.length + f.mascara.length + f.minutes.length + (f.pencilOnly ? 1 : 0) + (f.ownedOnly ? 1 : 0) + (f.favOnly ? 1 : 0);
 
   return (
     <>
@@ -105,6 +115,18 @@ export default function LooksPage() {
           <Chip on={f.pencilOnly} onClick={() => upd({ pencilOnly: !f.pencilOnly })}>
             ✎ З олівцем
           </Chip>
+        </div>
+        <div className="chip-row">
+          <span className="row-label">час</span>
+          {TIMES.map((t) => (
+            <Chip
+              key={t.v}
+              on={f.minutes.includes(t.v)}
+              onClick={() => upd({ minutes: f.minutes.includes(t.v) ? f.minutes.filter((x) => x !== t.v) : [...f.minutes, t.v] })}
+            >
+              ⏱ {t.label}
+            </Chip>
+          ))}
         </div>
         <div className="chip-row">
           <span className="row-label">коли</span>
@@ -151,6 +173,7 @@ export default function LooksPage() {
         const other: { label: string; clear: () => void }[] = [
           ...f.vibes.map((v) => ({ label: v, clear: () => upd({ vibes: f.vibes.filter((x) => x !== v) }) })),
           ...f.intensity.map((v) => ({ label: v, clear: () => upd({ intensity: f.intensity.filter((x) => x !== v) }) })),
+          ...f.minutes.map((v) => ({ label: timeLabel(v), clear: () => upd({ minutes: f.minutes.filter((x) => x !== v) }) })),
           ...f.mascara.map((v) => ({
             label: mascaraLabel(data.meta.mascaras.find((m) => m.id === v)?.name ?? v),
             clear: () => upd({ mascara: f.mascara.filter((x) => x !== v) }),
@@ -193,6 +216,7 @@ export default function LooksPage() {
                   <h2>{l.name}</h2>
                   <div className="meta-line">
                     <span className={`tag int-${data.meta.intensity.indexOf(l.intensity)}`}>{l.intensity}</span>
+                    <span className="tag soft">⏱ {timeLabel(l.minutes)}</span>
                     {l.pencils?.length ? <span className="tag soft">✎ олівець</span> : null}
                     {missing.length > 0 && <span className="tag warn">немає палетки</span>}
                   </div>

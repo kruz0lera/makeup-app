@@ -792,6 +792,7 @@
    "id": "fox-lift",
    "name": "Лисичка",
    "intensity": "день",
+   "minutes": 10,
    "vibes": [
     "нюд/беж",
     "коричневі"
@@ -835,6 +836,7 @@
    "id": "icy-pink-split",
    "name": "Сніжна королева",
    "intensity": "день",
+   "minutes": 15,
    "vibes": [
     "рожеві",
     "блакитні/сині"
@@ -892,6 +894,7 @@
    "id": "lilac-glow",
    "name": "Бузкова хмара",
    "intensity": "день",
+   "minutes": 10,
    "vibes": [
     "лілові/бузкові"
    ],
@@ -941,6 +944,7 @@
    "id": "only-lower",
    "name": "Блакитний акцент",
    "intensity": "день",
+   "minutes": 5,
    "vibes": [
     "блакитні/сині"
    ],
@@ -985,6 +989,7 @@
    "id": "color-liner",
    "name": "Кольорова лінія",
    "intensity": "день",
+   "minutes": 5,
    "vibes": [
     "лілові/бузкові",
     "бордо/слива"
@@ -1016,6 +1021,7 @@
    "id": "peach-mono",
    "name": "Персик",
    "intensity": "день",
+   "minutes": 5,
    "vibes": [
     "персикові/теплі"
    ],
@@ -1058,6 +1064,7 @@
    "id": "lilac-lemon",
    "name": "Бузок і лимон",
    "intensity": "день",
+   "minutes": 5,
    "vibes": [
     "лілові/бузкові",
     "яскраві"
@@ -1101,6 +1108,7 @@
    "id": "smoky-wing-olive",
    "name": "Оливковий смоукі",
    "intensity": "вечір",
+   "minutes": 15,
    "vibes": [
     "коричневі",
     "зелені/оливкові"
@@ -1158,6 +1166,7 @@
    "id": "plum-witch",
    "name": "Сливова відьма",
    "intensity": "вечір",
+   "minutes": 15,
    "vibes": [
     "бордо/слива"
    ],
@@ -1214,6 +1223,7 @@
    "id": "night-sky",
    "name": "Зоряна ніч",
    "intensity": "вечір",
+   "minutes": 15,
    "vibes": [
     "блакитні/сині",
     "лілові/бузкові"
@@ -1277,6 +1287,7 @@
    "id": "icy-corner",
    "name": "Перший іній",
    "intensity": "день",
+   "minutes": 10,
    "vibes": [
     "блакитні/сині",
     "нюд/беж"
@@ -1327,6 +1338,7 @@
    "id": "olive-lower-haze",
    "name": "Оливковий шепіт",
    "intensity": "день",
+   "minutes": 10,
    "vibes": [
     "зелені/оливкові",
     "нюд/беж"
@@ -1377,6 +1389,7 @@
    "id": "grey-green-mist",
    "name": "Сіро-зелений туман",
    "intensity": "день",
+   "minutes": 15,
    "vibes": [
     "зелені/оливкові"
    ],
@@ -1432,6 +1445,7 @@
    "id": "blue-pastel",
    "name": "Волошка",
    "intensity": "день",
+   "minutes": 10,
    "vibes": [
     "блакитні/сині"
    ],
@@ -1481,6 +1495,7 @@
    "id": "grey-blue-ice",
    "name": "Білий лебідь",
    "intensity": "вечір",
+   "minutes": 15,
    "vibes": [
     "блакитні/сині",
     "лілові/бузкові"
@@ -1537,6 +1552,7 @@
    "id": "teal-witch",
    "name": "Мавка",
    "intensity": "вечір",
+   "minutes": 15,
    "vibes": [
     "блакитні/сині",
     "зелені/оливкові"
@@ -1599,6 +1615,7 @@
    "id": "navy-graphic",
    "name": "Велика хвиля",
    "intensity": "вечір",
+   "minutes": 15,
    "vibes": [
     "блакитні/сині"
    ],
@@ -1653,6 +1670,7 @@
    "id": "cream-plum-smudge",
    "name": "Сливове марево",
    "intensity": "день",
+   "minutes": 5,
    "vibes": [
     "бордо/слива",
     "коричневі"
@@ -1696,6 +1714,7 @@
    "id": "periwinkle-half",
    "name": "Барвінок",
    "intensity": "день",
+   "minutes": 10,
    "vibes": [
     "блакитні/сині"
    ],
@@ -1745,6 +1764,7 @@
    "id": "berry-water",
    "name": "Ягідна акварель",
    "intensity": "день",
+   "minutes": 10,
    "vibes": [
     "бордо/слива",
     "рожеві"
@@ -1795,6 +1815,7 @@
    "id": "lime-lilac",
    "name": "Шербет з лаймом",
    "intensity": "яскраве/сезонне",
+   "minutes": 10,
    "vibes": [
     "лілові/бузкові",
     "зелені/оливкові",
@@ -1846,6 +1867,7 @@
    "id": "copper-sunset",
    "name": "Мідний захід",
    "intensity": "яскраве/сезонне",
+   "minutes": 15,
    "vibes": [
     "персикові/теплі"
    ],
@@ -1901,6 +1923,7 @@
    "id": "olive-bordeaux",
    "name": "Садок вишневий",
    "intensity": "вечір",
+   "minutes": 15,
    "vibes": [
     "бордо/слива",
     "зелені/оливкові"
@@ -1963,6 +1986,7 @@
    "id": "pink-wing",
    "name": "Рожева пантера",
    "intensity": "вечір",
+   "minutes": 10,
    "vibes": [
     "рожеві",
     "яскраві"
@@ -2012,6 +2036,7 @@
    "id": "rq-frost-rose",
    "name": "Троянда в інеї",
    "intensity": "день",
+   "minutes": 15,
    "vibes": [
     "рожеві",
     "нюд/беж"
@@ -2067,6 +2092,7 @@
    "id": "rq-kupala",
    "name": "Купальська ніч",
    "intensity": "вечір",
+   "minutes": 15,
    "vibes": [
     "бордо/слива",
     "лілові/бузкові"
@@ -2128,6 +2154,7 @@
    "id": "lilac-provence",
    "name": "Лавандовий Прованс",
    "intensity": "день",
+   "minutes": 10,
    "vibes": [
     "лілові/бузкові"
    ],
@@ -2176,6 +2203,7 @@
    "id": "hindash-nocturne",
    "name": "Нічний графіт",
    "intensity": "вечір",
+   "minutes": 10,
    "vibes": [
     "нюд/беж",
     "коричневі"
@@ -2225,6 +2253,7 @@
    "id": "eveline-dufy",
    "name": "Літня регата",
    "intensity": "яскраве/сезонне",
+   "minutes": 10,
    "vibes": [
     "блакитні/сині",
     "яскраві"
@@ -2268,6 +2297,7 @@
    "id": "ali-blue-hour",
    "name": "Блакитна година",
    "intensity": "день",
+   "minutes": 5,
    "vibes": [
     "блакитні/сині"
    ],
@@ -2304,6 +2334,7 @@
    "id": "glambee-vermeer",
    "name": "Перлина",
    "intensity": "день",
+   "minutes": 10,
    "vibes": [
     "нюд/беж",
     "коричневі"
@@ -2353,6 +2384,7 @@
    "id": "glambee-night-cafe",
    "name": "Нічне кафе",
    "intensity": "вечір",
+   "minutes": 15,
    "vibes": [
     "коричневі"
    ],
@@ -2407,6 +2439,7 @@
    "id": "rq-strawberry",
    "name": "Полуничні поля",
    "intensity": "день",
+   "minutes": 10,
    "vibes": [
     "рожеві"
    ],
@@ -2455,6 +2488,7 @@
    "id": "rq-klimt",
    "name": "Рожеве золото",
    "intensity": "вечір",
+   "minutes": 15,
    "vibes": [
     "рожеві",
     "коричневі"
@@ -2510,6 +2544,7 @@
    "id": "lilac-ophelia",
    "name": "Бузковий серпанок",
    "intensity": "день",
+   "minutes": 10,
    "vibes": [
     "лілові/бузкові"
    ],
@@ -2558,6 +2593,7 @@
    "id": "hindash-sfumato",
    "name": "Сіра димка",
    "intensity": "день",
+   "minutes": 10,
    "vibes": [
     "нюд/беж",
     "коричневі"
@@ -2607,6 +2643,7 @@
    "id": "hindash-rose-period",
    "name": "Рожева пудра",
    "intensity": "день",
+   "minutes": 5,
    "vibes": [
     "рожеві"
    ],
@@ -2649,6 +2686,7 @@
    "id": "eveline-frida",
    "name": "Кавун",
    "intensity": "день",
+   "minutes": 10,
    "vibes": [
     "рожеві",
     "зелені/оливкові",
@@ -2700,6 +2738,7 @@
    "id": "eveline-kandinsky",
    "name": "Барвінкова стрілка",
    "intensity": "день",
+   "minutes": 10,
    "vibes": [
     "блакитні/сині",
     "яскраві"
@@ -2743,6 +2782,7 @@
    "id": "ali-nympheas",
    "name": "Латаття",
    "intensity": "день",
+   "minutes": 15,
    "vibes": [
     "зелені/оливкові",
     "блакитні/сині"
@@ -2793,6 +2833,7 @@
    "id": "hourglass-sakura",
    "name": "Сакура",
    "intensity": "день",
+   "minutes": 10,
    "vibes": [
     "рожеві"
    ],
@@ -2841,6 +2882,7 @@
    "id": "hourglass-tiffany",
    "name": "Сніданок у Тіффані",
    "intensity": "день",
+   "minutes": 5,
    "vibes": [
     "рожеві",
     "нюд/беж"
@@ -2878,6 +2920,7 @@
    "id": "hourglass-latour",
    "name": "При свічках",
    "intensity": "вечір",
+   "minutes": 15,
    "vibes": [
     "коричневі",
     "рожеві"
@@ -2933,6 +2976,7 @@
    "id": "rq-bardot",
    "name": "Ретро-погляд",
    "intensity": "день",
+   "minutes": 10,
    "vibes": [
     "нюд/беж",
     "коричневі"
@@ -2982,6 +3026,7 @@
    "id": "pencil-blue-liner",
    "name": "Блакитна стрілка",
    "intensity": "день",
+   "minutes": 10,
    "vibes": [
     "блакитні/сині",
     "нюд/беж"
@@ -3031,6 +3076,7 @@
    "id": "pencil-shell",
    "name": "Морська мушля",
    "intensity": "день",
+   "minutes": 10,
    "vibes": [
     "рожеві",
     "блакитні/сині"
@@ -3080,6 +3126,7 @@
    "id": "pencil-chameleon",
    "name": "Хамелеон",
    "intensity": "день",
+   "minutes": 5,
    "vibes": [
     "зелені/оливкові",
     "коричневі"
@@ -3129,6 +3176,7 @@
    "id": "pencil-lilac-olive",
    "name": "Бузок і оливка",
    "intensity": "день",
+   "minutes": 10,
    "vibes": [
     "лілові/бузкові",
     "зелені/оливкові"
@@ -3173,6 +3221,7 @@
    "id": "pencil-quick-rose",
    "name": "Рожевий експрес",
    "intensity": "день",
+   "minutes": 5,
    "vibes": [
     "рожеві",
     "коричневі"
@@ -3211,6 +3260,7 @@
    "id": "glambee-soft-smoky",
    "name": "Ніжний смоукі",
    "intensity": "день",
+   "minutes": 10,
    "vibes": [
     "нюд/беж",
     "коричневі"
@@ -3254,6 +3304,7 @@
    "id": "glambee-coffee-liner",
    "name": "Кавова стрілка",
    "intensity": "день",
+   "minutes": 5,
    "vibes": [
     "коричневі"
    ],
@@ -3290,6 +3341,7 @@
    "id": "glambee-plum-smoky",
    "name": "Сливовий смоукі",
    "intensity": "вечір",
+   "minutes": 15,
    "vibes": [
     "бордо/слива"
    ],
@@ -3338,6 +3390,7 @@
    "id": "lilac-dusty-rose",
    "name": "Пильна троянда",
    "intensity": "день",
+   "minutes": 10,
    "vibes": [
     "рожеві"
    ],
@@ -3380,6 +3433,7 @@
    "id": "lilac-peach-lavender",
    "name": "Персик і лаванда",
    "intensity": "день",
+   "minutes": 10,
    "vibes": [
     "персикові/теплі",
     "лілові/бузкові"
@@ -3429,6 +3483,7 @@
    "id": "lilac-apricot",
    "name": "Абрикосове літо",
    "intensity": "яскраве/сезонне",
+   "minutes": 10,
    "vibes": [
     "персикові/теплі"
    ],
@@ -3477,6 +3532,7 @@
    "id": "rq-joy",
    "name": "Рожевий блиск",
    "intensity": "день",
+   "minutes": 10,
    "vibes": [
     "рожеві"
    ],
@@ -3525,6 +3581,7 @@
    "id": "rq-blissful",
    "name": "Мідь з блакитним",
    "intensity": "вечір",
+   "minutes": 10,
    "vibes": [
     "коричневі",
     "блакитні/сині"
@@ -3580,6 +3637,7 @@
    "id": "hindash-vanilla",
    "name": "Ванільний ранок",
    "intensity": "день",
+   "minutes": 10,
    "vibes": [
     "нюд/беж",
     "рожеві"
