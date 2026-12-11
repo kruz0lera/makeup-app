@@ -82,6 +82,9 @@ export default function LooksPage() {
           )}
         </span>
       </header>
+      <p className="page-sub">
+        Виберіть палетки, що під рукою, — покажу образи лише з ними. Решта фільтрів звужує вибір. Торкніться образу — там схема ока й кроки по черзі.
+      </p>
 
       <section className="filters">
         <div className="chip-row">
@@ -93,6 +96,7 @@ export default function LooksPage() {
           </Chip>
         </div>
         <div className="chip-row">
+          <span className="row-label">туш</span>
           {data.meta.mascaras.map((m) => (
             <Chip key={m.id} on={f.mascara.includes(m.id)} onClick={() => upd({ mascara: toggleIn(f.mascara, m.id) })}>
               <span className="dot sm" style={{ background: m.hex }} /> {mascaraLabel(m.name)}
@@ -103,6 +107,7 @@ export default function LooksPage() {
           </Chip>
         </div>
         <div className="chip-row">
+          <span className="row-label">коли</span>
           {data.meta.intensity.map((v) => (
             <Chip key={v} on={f.intensity.includes(v)} onClick={() => upd({ intensity: toggleIn(f.intensity, v) })}>
               {v}
@@ -110,6 +115,7 @@ export default function LooksPage() {
           ))}
         </div>
         <div className="chip-row">
+          <span className="row-label">гама</span>
           {data.meta.vibes.map((v) => (
             <Chip key={v} on={f.vibes.includes(v)} onClick={() => upd({ vibes: toggleIn(f.vibes, v) })}>
               {v}
@@ -117,6 +123,7 @@ export default function LooksPage() {
           ))}
         </div>
         <div className="chip-row">
+          <span className="row-label">палетки</span>
           {data.palettes
             .filter((p) => usedPalettes.has(p.id))
             .map((p) => {

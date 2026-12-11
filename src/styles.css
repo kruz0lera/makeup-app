@@ -51,7 +51,12 @@ h3 { font-size: 1rem; }
 .tabbar a.active { color: var(--text); font-weight: 600; }
 .tabbar a.active .tab-icon { color: #2f2622; }
 
-.page-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+.page-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 4px; }
+.page-sub { margin: 0 0 14px; font-size: 0.86rem; line-height: 1.4; color: var(--muted); }
+.row-label {
+  flex: none; align-self: center; min-width: 52px; font-size: 0.72rem; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--muted);
+}
 .muted { color: var(--muted); font-size: 0.9rem; }
 .link { background: none; border: 0; color: var(--accent); padding: 8px 0 8px 10px; cursor: pointer; text-decoration: underline; }
 .empty { color: var(--muted); text-align: center; padding: 32px 0; }

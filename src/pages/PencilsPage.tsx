@@ -7,6 +7,7 @@ export default function PencilsPage() {
       <header className="page-head">
         <h1>Мої олівці</h1>
       </header>
+      <p className="page-sub">Гелеві олівці: де працюють найкраще і в яких образах уже є.</p>
       {data.meta.pencils.map((p) => {
         const looks = looksFor(p.id);
         return (

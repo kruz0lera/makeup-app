@@ -18,6 +18,7 @@ export default function FacePage() {
       <header className="page-head">
         <h1>Обличчя</h1>
       </header>
+      <p className="page-sub">Скульптор, рум'яна й світло під ваш овал. Відкрийте образ — схему можна гортати: анфас, збоку, крупно.</p>
 
       <ul className="cards">
         {data.face_looks.map((l) => (

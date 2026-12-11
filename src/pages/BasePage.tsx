@@ -6,6 +6,7 @@ export default function BasePage() {
       <header className="page-head">
         <h1>База</h1>
       </header>
+      <p className="page-sub">Загальні правила для ваших очей і обличчя — підглядайте, коли складаєте щось своє.</p>
       <section className="panel">
         <h3>Мої особливості</h3>
         <p className="prose">{data.meta.owner_notes}</p>
