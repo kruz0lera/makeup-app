@@ -102,6 +102,10 @@ function checkRef(ref, where) {
 // Обличчя
 const faceZones = data.face_template?.zones ?? {};
 if (!data.face_template) err('немає face_template');
+for (const [k, z] of Object.entries(faceZones)) {
+  if (z.blend && (!z.blend.text || !Array.isArray(z.blend.arrows) || z.blend.arrows.some((a) => a.length !== 4 || a.some((n) => typeof n !== 'number'))))
+    err(`face_template.zones.${k}.blend: потрібні text і arrows [[x1,y1,x2,y2]]`);
+}
 const faceIds = new Set();
 for (const l of data.face_looks ?? []) {
   const where = `образ обличчя "${l.id}"`;

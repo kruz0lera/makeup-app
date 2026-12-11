@@ -251,3 +251,20 @@ h3 { font-size: 1rem; }
 /* рядок «Також увімкнено» — видно всі активні фільтри, кожен можна прибрати */
 .active-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -6px 0 12px; }
 .chip.small { min-height: 30px; padding: 4px 10px; font-size: 0.8rem; }
+
+/* карусель ракурсів схеми обличчя */
+.carousel { position: relative; }
+.carousel-track {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-slide { flex: 0 0 100%; scroll-snap-align: center; margin: 0; display: flex; flex-direction: column; align-items: center; }
+.carousel-slide figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+.carousel-dots { display: flex; justify-content: center; gap: 8px; padding: 8px 0 2px; }
+.carousel-dots button {
+  width: 8px; height: 8px; border-radius: 50%; border: 0; padding: 0; background: #d8cbc2; cursor: pointer;
+}
+.carousel-dots button.on { background: var(--text); width: 20px; border-radius: 4px; }
+.blend-dir { margin-top: 4px; font-size: 0.82rem; color: var(--muted); }
+.carousel-slide svg.face { height: 340px; width: 100%; max-width: 100%; }

@@ -90,6 +90,8 @@ export interface FaceZone {
   opacity: number;
   label_at: [number, number];
   mirror?: boolean;
+  /** Куди розтушовувати: стрілки [x1, y1, x2, y2] для лівої половини + текст для легенди. */
+  blend?: { text: string; arrows: [number, number, number, number][] };
 }
 
 export interface FaceTemplate {

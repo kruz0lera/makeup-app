@@ -1,5 +1,5 @@
 import CellRef from '../components/CellRef';
-import FaceDiagram from '../components/FaceDiagram';
+import FaceCarousel from '../components/FaceCarousel';
 import PaletteGrid from '../components/PaletteGrid';
 import RichText from '../components/RichText';
 import { data, faceTpl, getFaceLook, getPalette, lookPaletteIds, resolveRef } from '../lib/data';
@@ -36,7 +36,7 @@ export default function FaceLookPage({ id }: { id: string }) {
       <p className="idea">{look.idea}</p>
 
       <div className="eye-wrap face-wrap">
-        <FaceDiagram look={look} />
+        <FaceCarousel look={look} />
       </div>
       {hasAsym && <p className="muted small asym-note">{data.meta.face_asymmetry}</p>}
 
@@ -55,6 +55,7 @@ export default function FaceLookPage({ id }: { id: string }) {
               <div className="how rich">
                 <RichText text={s.how} />
               </div>
+              {faceTpl.zones[s.zone]?.blend && <div className="blend-dir">↗ тушувати: {faceTpl.zones[s.zone].blend!.text}</div>}
             </div>
           </li>
         ))}

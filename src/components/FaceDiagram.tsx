@@ -5,19 +5,28 @@ import type { FaceLook } from '../types';
 /** Наскільки легше наноситься асиметричний крок на чіткішій стороні (права половина схеми). */
 const ASYM_LIGHTER = 0.5;
 
+/** front — анфас; blend — куди тушувати (стрілки); zoom — крупно повніша сторона. */
+export type FaceView = 'front' | 'blend' | 'zoom';
+
 interface Props {
   look?: FaceLook;
   mini?: boolean;
+  view?: FaceView;
 }
 
-export default function FaceDiagram({ look, mini = false }: Props) {
+/** Ліва (повніша) половина крупно: від скроні до підборіддя. */
+const ZOOM_BOX = '18 96 150 262';
+
+export default function FaceDiagram({ look, mini = false, view = 'front' }: Props) {
+  const showBlend = !mini && view !== 'front';
+  const fade = view === 'blend' ? 0.55 : 1;
   const uid = useId().replace(/:/g, '');
   const mirror = `translate(${t.mirror_x} 0) scale(-1 1)`;
   const steps = (look?.steps ?? [])
     .map((s) => ({ ...s, z: t.zones[s.zone], hex: resolveRef(s.cell)?.cell.hex ?? '#999' }))
     .filter((s) => s.z);
   const hasAsym = steps.some((s) => s.asym);
-  const ids = { clip: `fclip-${uid}`, soft: `fsoft-${uid}`, softer: `fsofter-${uid}`, arrow: `farrow-${uid}` };
+  const ids = { clip: `fclip-${uid}`, soft: `fsoft-${uid}`, softer: `fsofter-${uid}`, arrow: `farrow-${uid}`, barrow: `fbarrow-${uid}` };
 
   const half = (flip: boolean) => (
     <g transform={flip ? mirror : undefined}>
@@ -29,7 +38,7 @@ export default function FaceDiagram({ look, mini = false }: Props) {
   );
 
   return (
-    <svg viewBox={t.viewBox} className={mini ? 'face face-mini' : 'face'} role="img" aria-label={look ? `Схема: ${look.name}` : 'Схема обличчя'}>
+    <svg viewBox={view === 'zoom' && !mini ? ZOOM_BOX : t.viewBox} className={mini ? 'face face-mini' : 'face'} role="img" aria-label={look ? `Схема: ${look.name}` : 'Схема обличчя'}>
       <defs>
         <clipPath id={ids.clip}>
           <path d={t.face} />
@@ -43,6 +52,9 @@ export default function FaceDiagram({ look, mini = false }: Props) {
         <marker id={ids.arrow} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M0 0 L10 5 L0 10 Z" fill="#6b5040" />
         </marker>
+        <marker id={ids.barrow} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 Z" fill="#2f2622" />
+        </marker>
       </defs>
 
       <path d={t.neck} fill={t.skin} stroke={t.line} strokeWidth={1.2} />
@@ -55,8 +67,8 @@ export default function FaceDiagram({ look, mini = false }: Props) {
           const right = s.asym ? s.z.opacity * ASYM_LIGHTER : s.z.opacity;
           return (
             <g key={s.letter} filter={filter}>
-              <path d={s.z.d} fill={s.hex} opacity={s.z.opacity} />
-              {s.z.mirror !== false && <path d={s.z.d} fill={s.hex} opacity={right} transform={mirror} />}
+              <path d={s.z.d} fill={s.hex} opacity={s.z.opacity * fade} />
+              {s.z.mirror !== false && <path d={s.z.d} fill={s.hex} opacity={right * fade} transform={mirror} />}
               {/* світлі продукти на світлій шкірі майже не видно — додаємо легкий відблиск */}
               {s.z.kind === 'light' && (
                 <>
@@ -84,7 +96,29 @@ export default function FaceDiagram({ look, mini = false }: Props) {
             ))}
           </g>
 
-          {look?.guide && (
+          {/* куди розтушовувати — стрілки від зони назовні */}
+          {showBlend && (
+            <g stroke="#2f2622" strokeWidth={view === 'zoom' ? 1.6 : 1.8} strokeLinecap="round" fill="none">
+              {steps.flatMap((s) =>
+                (s.z.blend?.arrows ?? []).flatMap(([x1, y1, x2, y2], j) => {
+                  const line = (flip: boolean) => (
+                    <line
+                      key={`${s.letter}-${j}-${flip ? 'r' : 'l'}`}
+                      x1={x1}
+                      y1={y1}
+                      x2={x2}
+                      y2={y2}
+                      transform={flip ? mirror : undefined}
+                      markerEnd={`url(#${ids.barrow})`}
+                    />
+                  );
+                  return view === 'zoom' || s.z.mirror === false ? [line(false)] : [line(false), line(true)];
+                }),
+              )}
+            </g>
+          )}
+
+          {look?.guide && view === 'front' && (
             <line
               x1={t.lift_arrow.from[0]}
               y1={t.lift_arrow.from[1]}
@@ -97,14 +131,14 @@ export default function FaceDiagram({ look, mini = false }: Props) {
             />
           )}
 
-          {hasAsym && (
+          {hasAsym && view !== 'zoom' && (
             <g fontSize="11" fill="#6b5040" fontWeight="600">
               <text x={14} y={262}>сильніше</text>
               <text x={286} y={262} textAnchor="end">легше</text>
             </g>
           )}
 
-          {steps.map((s, i) => {
+          {view !== 'blend' && steps.map((s, i) => {
             // кілька кроків в одній зоні — зсуваємо літеру
             const dup = steps.slice(0, i).filter((p) => p.zone === s.zone).length;
             const [x, y] = s.z.label_at;
