@@ -59,8 +59,12 @@ export default function LooksPage() {
   const nearMiss = f.palettes.length
     ? data.looks
         .filter((l) => passesOthers(l))
+        // лише образи, де вибрана палетка справді використовується, — інакше підказка не про неї
+        .filter((l) => lookPaletteIds(l).some((p) => f.palettes.includes(p)))
         .map((l) => ({ l, miss: missingOf(lookPaletteIds(l)) }))
         .filter((x) => x.miss.length === 1)
+        // спершу ті, де бракує палетки, яка у вас є
+        .sort((x, y) => Number(isOwned(y.miss[0])) - Number(isOwned(x.miss[0])))
     : [];
   const usedPalettes = new Set(data.looks.flatMap((l) => lookPaletteIds(l)));
   const active = f.vibes.length + f.intensity.length + f.palettes.length + f.mascara.length + (f.pencilOnly ? 1 : 0) + (f.ownedOnly ? 1 : 0) + (f.favOnly ? 1 : 0);
@@ -213,6 +217,7 @@ export default function LooksPage() {
                 <a href={`#/look/${l.id}`}>{l.name}</a>
                 <button className="chip add" onClick={() => upd({ palettes: [...f.palettes, miss[0]] })}>
                   + {getPalette(miss[0])?.name ?? miss[0]}
+                  {!isOwned(miss[0]) && ' · нема'}
                 </button>
               </li>
             ))}
