@@ -6,10 +6,10 @@ export default function PalettesPage() {
   const { isOwned, setOwned } = useOwned();
   return (
     <>
+      <p className="page-sub">Вимкніть «є в мене», якщо палетки немає під рукою, — фільтр «Тільки з тим, що в мене є» це врахує.</p>
       <header className="page-head">
         <h1>Мої палетки</h1>
       </header>
-      <p className="page-sub">Вимкніть «є в мене», якщо палетки немає під рукою, — фільтр «Тільки з тим, що в мене є» це врахує.</p>
       {data.palettes.map((p) => (
         <section key={p.id} className={`panel${isOwned(p.id) ? '' : ' not-owned'}`}>
           <div className="panel-head">

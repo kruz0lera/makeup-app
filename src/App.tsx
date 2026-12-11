@@ -28,6 +28,15 @@ export default function App() {
   return (
     <div className="app">
       <main className="content">
+        {!lookMatch && !faceMatch && (
+          <header className="brand">
+            <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={40} height={40} />
+            <div>
+              <div className="brand-name">Eyedea</div>
+              <div className="brand-tag">шпаргалка макіяжу під ваші очі й обличчя</div>
+            </div>
+          </header>
+        )}
         {lookMatch ? (
           <LookPage id={decodeURIComponent(lookMatch[1])} />
         ) : faceMatch ? (

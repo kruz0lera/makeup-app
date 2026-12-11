@@ -81,6 +81,9 @@ export default function LooksPage() {
 
   return (
     <>
+      <p className="page-sub">
+        Виберіть палетки, що під рукою, — покажу образи лише з ними. Решта фільтрів звужує вибір. Торкніться образу — там схема ока й кроки по черзі.
+      </p>
       <header className="page-head">
         <h1>Очі</h1>
         <span className="muted">
@@ -92,9 +95,6 @@ export default function LooksPage() {
           )}
         </span>
       </header>
-      <p className="page-sub">
-        Виберіть палетки, що під рукою, — покажу образи лише з ними. Решта фільтрів звужує вибір. Торкніться образу — там схема ока й кроки по черзі.
-      </p>
 
       <section className="filters">
         <div className="chip-row">
